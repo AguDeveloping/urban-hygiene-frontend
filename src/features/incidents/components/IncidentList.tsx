@@ -1,7 +1,9 @@
+import { useNavigate } from "react-router-dom";
 import { useIncidents } from "../../../hooks/useIncidents";
 import { useAppSelector } from "../../../hooks/useAppDispatch";
 
 export function IncidentList() {
+  const navigate = useNavigate();
   const filters = useAppSelector((state) => state.filters.incidents);
   const { data: incidents, isLoading, isError } = useIncidents(filters);
 
@@ -23,7 +25,11 @@ export function IncidentList() {
         </thead>
         <tbody>
           {incidents.map((incident) => (
-            <tr key={incident.id} className="border-b border-slate-100 hover:bg-slate-50">
+            <tr 
+              key={incident.id} 
+              className="border-b border-slate-100 hover:bg-slate-50 cursor-pointer"
+              onClick={() => navigate(`/incidents/${incident.id}`)}
+            >
               <td className="px-4 py-2">{incident.type}</td>
               <td className="px-4 py-2">
                 <span className={`px-2 py-1 rounded text-xs ${
