@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate, Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { apiFetch } from "./services/api";
+import { IncidentsPage } from "./pages/IncidentsPage";
 import type { Zone } from "./types/zone";
 
 function HealthCheck() {
@@ -30,7 +31,7 @@ function App() {
         <main className="p-6">
           <Routes>
             <Route path="/" element={<Navigate to="/incidents" replace />} />
-            <Route path="/incidents" element={<div>Listado (próximamente)</div>} />
+            <Route path="/incidents" element={<IncidentsPage />} />
           </Routes>
         </main>
       </div>
